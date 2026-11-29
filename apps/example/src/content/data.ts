@@ -10,8 +10,8 @@ export const projects: Project[] = [
     year: "2025",
     tags: ["Node.js", "TypeScript", "CLI", "Self-Hosted", "Networking"],
     category: "developer tools",
-    liveUrl: "https://apex.example.com/helix",
-    codeUrl: "https://github.com/example/helix",
+    liveUrl: "https://www.akolade.space/resources",
+    codeUrl: "https://github.com/akoladeolu/model-ui",
     monogram: "H",
     challenge:
       "Existing tunneling tools hand out disposable subdomains on every restart, offer no self-hosting story, and charge for basics like persistent URLs. Developers demoing work-in-progress need a stable, shareable link without standing up their own infrastructure from scratch — but they also don't want to hand traffic to a third party they don't control.",
@@ -58,8 +58,8 @@ export const projects: Project[] = [
     year: "2026",
     tags: ["MCP", "TypeScript", "Design Systems", "AST", "Playwright"],
     category: "ai & design",
-    liveUrl: "https://apex.example.com/kroma",
-    codeUrl: "https://github.com/example/kroma",
+    liveUrl: "https://www.akolade.space/resources",
+    codeUrl: "https://github.com/akoladeolu/model-ui",
     monogram: "K",
     gradient: ["#c9d6e8", "#7d8ea8"],
     challenge:

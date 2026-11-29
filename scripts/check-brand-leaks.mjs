@@ -15,6 +15,8 @@ const ALLOWLIST_FILES = new Set([
   path.normalize("scripts/check-brand-leaks.mjs"),
   path.normalize("README.md"),
   path.normalize("AGENTS.md"),
+  path.normalize("SKILL.md"),
+  path.normalize("references/api-and-tokens.md"),
 ]);
 
 const FORBIDDEN = [

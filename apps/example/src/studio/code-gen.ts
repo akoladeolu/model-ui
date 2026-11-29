@@ -60,7 +60,7 @@ export function generateSiteConfigTs(config: SiteConfig): string {
       : `  socials: {},`;
 
   const seoSection = `  seo: {\n    siteUrl: ${JSON.stringify(
-    config.seo?.siteUrl ?? "https://example.com"
+    config.seo?.siteUrl ?? "https://www.akolade.space/resources"
   )},\n  },`;
 
   const sections = [

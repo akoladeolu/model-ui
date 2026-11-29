@@ -35,7 +35,9 @@
     "packages/ui/src/styles",
     "packages/ui/src/fonts",
     "README.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "SKILL.md",
+    "references"
   ],
   "dependencies": {
     "zod": "^3.24.2"

@@ -266,7 +266,7 @@ export function StudioProvider({
           email: s.email.trim() || undefined,
         },
         seo: {
-          siteUrl: "https://example.com",
+          siteUrl: baseConfig.seo?.siteUrl ?? "https://www.akolade.space/resources",
         },
       };
 
@@ -292,7 +292,7 @@ export function StudioProvider({
       }
       return { valid: null, errors: errMap };
     },
-    []
+    [baseConfig.seo?.siteUrl]
   );
 
   // Restore from localStorage on client mount if available

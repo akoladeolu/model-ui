@@ -10,6 +10,10 @@ Model UI pairs a tactile monochrome surface (`#efefef` paper, `#fbfbfb` reading 
 
 ```text
 model-ui/
+├─ SKILL.md                   # Installable AI coding agent skill
+├─ AGENTS.md                  # AI agent specification & aesthetic rules
+├─ references/
+│  └─ api-and-tokens.md       # Complete schema, preset, --t-* token & component reference
 ├─ packages/ui/               # "model-ui" npm / GitHub package
 │  ├─ src/config/             # Zod schema, defineSiteConfig, 5 accent presets, toCssVars
 │  ├─ src/primitives/         # ThemeStyle, Page, Column, Rails, Section, HatchDivider, Button, Pill, Chip, Badge, Prose, Wordmark
@@ -34,6 +38,8 @@ pnpm add github:akoladeolu/model-ui
 # or with npm:
 npm install github:akoladeolu/model-ui
 ```
+
+> **Using with AI Coding Agents:** Point your agent to [`SKILL.md`](./SKILL.md) (or install via `npx skills add akoladeolu/model-ui`) and [`references/api-and-tokens.md`](./references/api-and-tokens.md).
 
 ---
 
@@ -66,12 +72,11 @@ export const siteConfig = defineSiteConfig({
     { label: "blog", href: "/blog" },
   ],
   socials: {
-    github: "https://github.com/your-org",
-    x: "https://x.com/your-handle",
-    email: "hello@example.com",
+    github: "https://github.com/akoladeolu/model-ui",
+    email: "hello@akolade.space",
   },
   seo: {
-    siteUrl: "https://example.com",
+    siteUrl: "https://www.akolade.space/resources",
   },
 });
 ```

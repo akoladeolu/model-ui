@@ -26,12 +26,11 @@ export const siteConfig = defineSiteConfig({
     { label: "case study", href: "/projects/helix" },
   ],
   socials: {
-    github: "https://github.com/example/model-ui",
-    x: "https://x.com/example",
-    email: "hello@apex.example.com",
+    github: "https://github.com/akoladeolu/model-ui",
+    email: "hello@akolade.space",
   },
   seo: {
-    siteUrl: "https://apex.example.com",
+    siteUrl: "https://www.akolade.space/resources",
   },
 });
 

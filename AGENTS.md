@@ -2,11 +2,13 @@
 
 Follow these rules whenever you build, extend, or restyle a React / Next.js application using **Model UI** (`model-ui`).
 
+> **Agent Skill & API Reference:** See [`./SKILL.md`](./SKILL.md) for the installable agent skill and [`./references/api-and-tokens.md`](./references/api-and-tokens.md) for the complete schema, preset, `--t-*` CSS token, component, island, and template reference.
+
 ---
 
 ## 1. Ten Non-Negotiable Aesthetic Rules
 
-1. **Hierarchy is opacity, never hue.** Use the 11-step ink opacity ramp (`--t-ink-3` through `--t-ink-80`) on paper (`--t-bg: #efefef`, `--t-bg-reading: #fbfbfb` in light mode; `#0d0e0e` and `#111212` in dark mode). Never invent gray hex codes.
+1. **Hierarchy is opacity, never hue.** Use the ink opacity ramp (`--t-ink-3` through `--t-ink-80`) on paper (`--t-bg: #efefef`, `--t-bg-reading: #fbfbfb` in light mode; `#0d0e0e` and `#111212` in dark mode). Never invent gray hex codes.
 2. **Strict Accent Restraint.** `--t-brand-accent` and its alpha derivatives (`--t-brand-accent-wordmark`, `--t-brand-accent-ring`, `--t-brand-accent-selection`) are ONLY used on:
    - The giant cropped footer `<Wordmark />`
    - The `<Clock />` status dot
@@ -30,21 +32,47 @@ Follow these rules whenever you build, extend, or restyle a React / Next.js appl
 ## 2. Entry Points & Component Selector
 
 - **`model-ui`** (Server-safe entry point):
-  - **Config**: `defineSiteConfig`, `siteConfigSchema`, `ACCENT_PRESETS`, `resolveAccent`, `toCssVars`, `toCssVarStyleText`
-  - **Primitives**: `ThemeStyle`, `Page`, `Column`, `Rails`, `Section`, `HatchDivider`, `Button`, `Pill`, `Chip`, `Badge`, `Eyebrow`, `Display`, `ScriptHeading`, `MonoMeta`, `Prose`, `Panel`, `Sticker`, `Wordmark`
+  - **Config**: `defineSiteConfig`, `siteConfigSchema`, `customAccentSchema`, `imageRefSchema`, `isValidIanaZone`, `ACCENT_PRESETS`, `PRESET_NAMES`, `resolveAccent`, `toCssVars`, `toCssVarStyleText`
+  - **Primitives**: `ThemeStyle`, `Page`, `Column`, `Rails`, `Section`, `HatchDivider`, `Button`, `Pill`, `Chip`, `Badge`, `Eyebrow`, `Display`, `ScriptHeading`, `MonoMeta`, `Prose`, `Panel`, `Sticker`, `Wordmark`, `cx`
   - **Blocks**: `SiteShell`, `DockNav`, `Hero`, `ArcGallery`, `Statement`, `Polaroids`, `ContributionHeatmap`, `PostList`, `Footer`, `Pagination`
   - **Templates**: `HomeTemplate`, `BlogIndexTemplate`, `BlogPostTemplate`, `CaseStudyTemplate`
+- **`model-ui/config`**: Pure Zod schema, accent presets, and CSS variable utilities (no React runtime required).
 - **`model-ui/client`** (`"use client"` islands):
-  - `ThemeProvider`, `ThemeToggle`, `useTheme`
+  - `ThemeProvider`, `ThemeToggle`, `useTheme`, `applyDomTheme`, `readDomTheme`
   - `Clock` (hydration-safe IANA timezone ticker)
   - `SegmentedFilter`, `FilterPills`, `FilterableProjectGrid`, `FilterableBlogFeed`
   - `ActionOrbs`, `EngageBar`, `ShareModal`, `CommentThread`, `ArticleInteractiveShell`
-- **`model-ui/styles.css`**: Full token + component stylesheet (`.t-*` namespace).
-- **`model-ui/tailwind.css`**: Optional Tailwind CSS v4 `@theme` layer.
+- **`model-ui/styles.css`**: Full token + component stylesheet (`.t-*` namespace + bundled `Caveat` & `Piazzolla` fonts).
+- **`model-ui/tokens.css`**: Standalone `--t-*` CSS custom properties (light + dark + reduced motion).
+- **`model-ui/tailwind.css`**: Optional Tailwind CSS v4 `@theme` and `@utility` layer.
 
 ---
 
-## 3. Canonical Page Recipes
+## 3. Setup & Canonical Page Recipes
+
+### Root Layout (`app/layout.tsx`)
+```tsx
+import type { ReactNode } from "react";
+import { ThemeStyle } from "model-ui";
+import { ThemeProvider } from "model-ui/client";
+import "model-ui/styles.css";
+import { siteConfig } from "@/site.config";
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeStyle config={siteConfig} />
+      </head>
+      <body className="t-body t-root">
+        <ThemeProvider defaultMode={siteConfig.theme.defaultMode}>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
 
 ### A. Home Page (`app/page.tsx`)
 ```tsx
